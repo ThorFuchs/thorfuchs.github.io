@@ -1,0 +1,7 @@
+# Keep repository sources and the README out of the Pages site.
+exclude:
+  - README.md
+  - build.py
+  - template.html
+  - site
+  - .github

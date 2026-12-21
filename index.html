@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer documentation · Swift Platform by ThorFuchs</title>
+<meta name="description" content="Find documentation and source code for Swift engines, libraries and integrations by ThorFuchs.">
+<style>
+:root{color-scheme:light;--surface:#fff;--ink:#0c112d;--muted:#49516a;--line:#d5d9e5;--link:#162cda}
+:root[data-theme=dark]{color-scheme:dark;--surface:#121526;--ink:#f4f4ff;--muted:#c0c6dd;--line:#363d5b;--link:#a7b3ff}
+*{box-sizing:border-box}
+body{margin:auto;padding:0 28px 60px;max-width:1448px;background:var(--surface);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}
+svg{display:block;width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,p{margin:0}
+a,button{color:inherit;text-decoration:none}
+button,input{font:inherit;background:none;border:none;color:inherit;padding:0}
+button{cursor:pointer}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible,label:focus-within{outline:3px solid var(--link);outline-offset:3px}
+[hidden]{display:none!important}
+.skip{position:absolute;top:-100px;background:var(--surface);padding:10px}
+.skip:focus{top:10px}
+header,.brand,header a,nav,.tools,label{display:flex;align-items:center}
+header{height:clamp(76px,6.4vw,96px);border-bottom:1px solid var(--line);gap:20px;padding:0 8px}
+.brand{font-size:clamp(25px,2.4vw,36px);font-weight:780;letter-spacing:-.05em;gap:15px;margin-right:auto}
+.brand svg{color:var(--link);height:40px;width:40px;stroke-width:1.5}
+header a{gap:6px;border-left:1px solid var(--line);padding-left:24px}
+header button{padding:9px;font-size:19px}
+#sun,[data-theme=dark] #moon{display:none}
+[data-theme=dark] #sun{display:block}
+.intro{position:relative;padding:clamp(54px,5vw,80px) 6px}
+h1{font-size:clamp(34px,4.9vw,72px);letter-spacing:-.06em;line-height:1.15;font-weight:810}
+p{color:var(--muted)}
+.intro p{font-size:clamp(17px,2.1vw,30px);margin-top:10px;letter-spacing:-.02em}
+.wave{position:absolute;right:0;top:50%;transform:translateY(-50%);width:31%;height:auto;stroke:url(#fade);stroke-width:1.1;color:var(--link)}
+.tools{justify-content:space-between;border-bottom:1px solid var(--line);padding:0 6px 14px;gap:18px}
+nav{gap:clamp(15px,2.6vw,40px)}
+nav button{padding:12px 10px 14px;border-bottom:3px solid transparent;color:var(--muted);font-weight:500;font-size:clamp(17px,1.55vw,23px)}
+nav button:hover,nav [aria-pressed=true]{color:var(--link)}
+nav [aria-pressed=true]{border-color:currentColor;font-weight:700}
+label{border:1px solid #b6bed4;padding:10px 12px;border-radius:9px;gap:11px;width:min(34%,440px);color:var(--muted)}
+input{min-width:0;flex:1}
+input:focus{outline:none}
+input::placeholder{color:var(--muted)}
+kbd{border:1px solid var(--line);border-radius:5px;padding:1px 9px;font-size:15px}
+li p{font-size:clamp(16px,1.45vw,22px)}
+ul{list-style:none;padding:0;margin:16px 0}
+li{display:grid;grid-template-columns:clamp(62px,5.6vw,84px) 1fr minmax(170px,16%) minmax(88px,10%);align-items:center;padding:clamp(14px,1.2vw,18px) 14px;gap:28px;border-bottom:1px solid var(--line)}
+li a{white-space:nowrap;justify-self:end;font-weight:550;color:var(--link);font-size:clamp(17px,1.55vw,23px)}
+li a:last-child{color:var(--muted);font-weight:450}
+li a::after{content:"";display:inline-block;width:.7em;height:.7em;margin-left:.45em;background:currentColor;clip-path:polygon(10% 0,100% 0,100% 90%,88% 90%,88% 21%,8% 100%,0 92%,79% 12%,10% 12%)}
+h2{font-size:clamp(22px,2.15vw,32px);font-weight:750;line-height:1.3;letter-spacing:-.035em;margin-bottom:3px}
+.icon{display:grid;place-items:center;aspect-ratio:1;border-radius:22%;font:bold 30px Georgia,serif;letter-spacing:-.06em}
+.icon svg{width:37px;height:37px}
+.purple{background:#eee5ff;color:#692bc6}
+.teal{background:#d6f7f8;color:#008698}
+.blue{background:#d9ecff;color:#0865cc}
+.green{background:#dcf7dc;color:#198532}
+.orange{background:#ffe5d1;color:#c04900}
+li:first-child .icon{font:38px system-ui}
+[data-theme=dark] .icon{filter:brightness(.88)}
+#empty{text-align:center;padding:44px 0}
+#empty button{display:block;margin:12px auto;color:var(--link)}
+@media(max-width:980px){
+  li{grid-template-columns:56px 1fr auto auto;gap:16px;padding:16px 5px}
+  nav{gap:8px}nav button,li a{font-size:16px}li p{font-size:15px}h2{font-size:21px}
+  .wave{width:29%}
+}
+@media(max-width:760px){
+  body{padding:0 18px 30px}header{height:65px;padding:0;gap:10px}.brand{font-size:21px;gap:9px}.brand svg{width:30px}
+  header a{padding-left:14px}.intro{padding:40px 0 30px}h1{font-size:clamp(33px,7vw,43px)}
+  .wave{display:none}.tools{flex-direction:column-reverse;gap:10px;padding:0}
+  label{width:100%}nav{width:100%;justify-content:space-between;gap:0}nav button{font-size:clamp(12px,3.55vw,16px);padding:10px 0}
+  ul{margin:0}li{display:flex;flex-wrap:wrap;gap:8px 18px;padding:19px 0;align-items:flex-start}
+  li div{width:calc(100% - 64px)}li a{font-size:15px;padding:4px 0}li a:first-of-type{margin-left:64px}
+  .icon{width:46px;font-size:22px}.icon svg{width:27px;height:27px}li:first-child .icon{font-size:28px}
+}
+@media(max-width:365px){li a:first-of-type{margin-left:0}header a svg+svg{display:none}.brand{font-size:clamp(17px,1.55vw,23px)}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+<defs>
+<path id="drop" d="M12 2C10 6 4 12 4 15a8 8 0 0 0 16 0c0-3-6-9-8-13Z"/>
+<g id="table"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M2 9h20M2 15h20M12 4v16"/></g>
+<g id="nodes"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M12 8v4H5v3M12 12h7v3"/></g>
+</defs>
+</svg>
+<a class="skip" href="#projects">Skip to projects</a>
+<header>
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 1 31 9 16 17 1 9ZM6 14l-5 2 15 8 15-8-5-2M6 21l-5 2 15 8 15-8-5-2"/></svg>Swift Platform</div>
+  <button hidden id="theme" aria-label="Dark mode" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path id="moon" d="M21 14A9 9 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/><g id="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1 1m14 14 1 1M4 20l1-1M19 5l1-1"/></g></svg>
+  </button>
+  <a href="https://github.com/ThorFuchs" aria-label="ThorFuchs on GitHub">
+    <svg aria-hidden="true" viewBox="0 0 16 16" style="fill:currentColor;stroke:none;width:29px;height:29px"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></svg>
+  </a>
+</header>
+<main>
+<section class="intro">
+  <h1>Developer documentation</h1>
+  <p>Explore Swift engines, libraries and integrations by task.</p>
+  <svg aria-hidden="true" class="wave" viewBox="0 0 440 200">
+    <defs><linearGradient id="fade"><stop stop-color="currentColor" stop-opacity="0"/><stop offset=".5" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+    <path d="M0 116 C122 -55 144 187 244 117 C318 -9 350 3 440 86"/>
+<path d="M0 120 C122 -46 144 195 244 117 C318 0 350 10 440 90"/>
+<path d="M0 124 C122 -37 144 203 244 117 C318 9 350 17 440 94"/>
+<path d="M0 128 C122 -28 144 211 244 117 C318 18 350 24 440 98"/>
+<path d="M0 132 C122 -19 144 219 244 117 C318 27 350 31 440 102"/>
+<path d="M0 136 C122 -10 144 227 244 117 C318 36 350 38 440 106"/>
+<path d="M0 140 C122 -1 144 235 244 117 C318 45 350 45 440 110"/>
+<path d="M0 144 C122 8 144 243 244 117 C318 54 350 52 440 114"/>
+<path d="M0 148 C122 17 144 251 244 117 C318 63 350 59 440 118"/>
+<path d="M0 152 C122 26 144 259 244 117 C318 72 350 66 440 122"/>
+<path d="M0 156 C122 35 144 267 244 117 C318 81 350 73 440 126"/>
+<path d="M0 160 C122 44 144 275 244 117 C318 90 350 80 440 130"/>
+<path d="M0 164 C122 53 144 283 244 117 C318 99 350 87 440 134"/>
+  </svg>
+</section>
+<div class="tools" hidden>
+  <nav aria-label="Filter by category">
+    <button aria-pressed="true">All projects</button><button aria-pressed="false">Engines</button>
+    <button aria-pressed="false">Libraries</button><button aria-pressed="false">Integrations</button>
+  </nav>
+  <label>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></svg>
+    <input type="search" placeholder="Search projects" aria-label="Search projects" aria-keyshortcuts="/">
+    <kbd aria-hidden="true">/</kbd>
+  </label>
+</div>
+<ul id="projects" tabindex="-1">
+<li data-group="Engines" data-terms="formula rendering KaTeX MathML Typst fonts">
+  <span aria-hidden="true" class="icon purple">√</span>
+  <div><h2>Swift Math Engine</h2><p>Typeset LaTeX formulas with OpenType MATH and export editable math.</p></div>
+  <a href="https://github.com/ThorFuchs/Swift-Math-Engine#documentation" aria-label="Documentation for Swift Math Engine">Documentation</a>
+  <a href="https://github.com/ThorFuchs/Swift-Math-Engine" aria-label="Source for Swift Math Engine">Source</a>
+</li>
+<li data-group="Engines" data-terms="Shopify CLI">
+  <span aria-hidden="true" class="icon teal"><svg viewBox="0 0 24 24"><use href="#drop"/></svg></span>
+  <div><h2>Swift Liquid</h2><p>Render Liquid templates from Swift or the command line.</p></div>
+  <a href="https://thorfuchs.github.io/Swift-Liquid/" aria-label="Documentation for Swift Liquid">Documentation</a>
+  <a href="https://github.com/ThorFuchs/Swift-Liquid" aria-label="Source for Swift Liquid">Source</a>
+</li>
+<li data-group="Engines" data-terms="publishing">
+  <span aria-hidden="true" class="icon blue">T</span>
+  <div><h2>Swift Typst</h2><p>Compile Typst documents to PDF and preview changes in memory.</p></div>
+  <a href="https://thorfuchs.github.io/Swift-Typst/documentation/swifttypst/" aria-label="Documentation for Swift Typst">Documentation</a>
+  <a href="https://github.com/ThorFuchs/Swift-Typst" aria-label="Source for Swift Typst">Source</a>
+</li>
+<li data-group="Libraries" data-terms="streaming validation">
+  <span aria-hidden="true" class="icon orange">{ }</span>
+  <div><h2>Swift JSON</h2><p>Parse exact decimals, validate schemas and apply JSON patches.</p></div>
+  <a href="https://thorfuchs.github.io/Swift-JSON/" aria-label="Documentation for Swift JSON">Documentation</a>
+  <a href="https://github.com/ThorFuchs/Swift-JSON" aria-label="Source for Swift JSON">Source</a>
+</li>
+<li data-group="Libraries" data-terms="spreadsheet tables RFC 4180">
+  <span aria-hidden="true" class="icon green"><svg viewBox="0 0 24 24"><use href="#table"/></svg></span>
+  <div><h2>Swift CSV</h2><p>Read CSV rows and inspect parsing errors in Swift.</p></div>
+  <a href="https://thorfuchs.github.io/Swift-CSV/documentation/csv/" aria-label="Documentation for Swift CSV">Documentation</a>
+  <a href="https://github.com/ThorFuchs/Swift-CSV" aria-label="Source for Swift CSV">Source</a>
+</li>
+<li data-group="Engines" data-terms="GFM Mermaid KaTeX">
+  <span aria-hidden="true" class="icon blue">M↓</span>
+  <div><h2>Swift MD</h2><p>Compile Markdown with code highlighting, math and diagrams.</p></div>
+  <a href="https://thorfuchs.github.io/Swift-MD/documentation/swiftmd/" aria-label="Documentation for Swift MD">Documentation</a>
+  <a href="https://github.com/ThorFuchs/Swift-MD" aria-label="Source for Swift MD">Source</a>
+</li>
+<li data-group="Libraries" data-terms="cmark AST">
+  <span aria-hidden="true" class="icon purple">#</span>
+  <div><h2>Swift GFM</h2><p>Parse GitHub Flavored Markdown into a typed syntax tree.</p></div>
+  <a href="https://thorfuchs.github.io/Swift-GFM/documentation/swiftgfm/" aria-label="Documentation for Swift GFM">Documentation</a>
+  <a href="https://github.com/ThorFuchs/Swift-GFM" aria-label="Source for Swift GFM">Source</a>
+</li>
+<li data-group="Libraries" data-terms="DOM SwiftSoup">
+  <span aria-hidden="true" class="icon teal">‹/›</span>
+  <div><h2>Swift HTML</h2><p>Query and transform HTML documents with Swift.</p></div>
+  <a href="https://thorfuchs.github.io/Swift-HTML/documentation/swifthtml/" aria-label="Documentation for Swift HTML">Documentation</a>
+  <a href="https://github.com/ThorFuchs/Swift-HTML" aria-label="Source for Swift HTML">Source</a>
+</li>
+<li data-group="Libraries" data-terms="settings">
+  <span aria-hidden="true" class="icon orange">[ ]</span>
+  <div><h2>Swift TOML</h2><p>Parse TOML configuration files into exact JSON values.</p></div>
+  <a href="https://thorfuchs.github.io/Swift-TOML/documentation/toml/" aria-label="Documentation for Swift TOML">Documentation</a>
+  <a href="https://github.com/ThorFuchs/Swift-TOML" aria-label="Source for Swift TOML">Source</a>
+</li>
+<li data-group="Libraries" data-terms="configuration JSON">
+  <span aria-hidden="true" class="icon purple">Y</span>
+  <div><h2>Swift YAML</h2><p>Read YAML 1.2 documents using the core schema.</p></div>
+  <a href="https://thorfuchs.github.io/Swift-YAML/documentation/yaml/" aria-label="Documentation for Swift YAML">Documentation</a>
+  <a href="https://github.com/ThorFuchs/Swift-YAML" aria-label="Source for Swift YAML">Source</a>
+</li>
+<li data-group="Integrations" data-terms="tools resources prompts">
+  <span aria-hidden="true" class="icon green"><svg viewBox="0 0 24 24"><use href="#nodes"/></svg></span>
+  <div><h2>Swift MCP SDK</h2><p>Build Model Context Protocol clients and servers.</p></div>
+  <a href="https://thorfuchs.github.io/Swift-MCP-SDK/" aria-label="Documentation for Swift MCP SDK">Documentation</a>
+  <a href="https://github.com/ThorFuchs/Swift-MCP-SDK" aria-label="Source for Swift MCP SDK">Source</a>
+</li>
+<li data-group="Integrations" data-terms="HTTP server schema">
+  <span aria-hidden="true" class="icon purple">↔</span>
+  <div><h2>Swift JSON Hummingbird</h2><p>Validate JSON request bodies in Hummingbird applications.</p></div>
+  <a href="https://thorfuchs.github.io/Swift-JSON-Hummingbird/documentation/jsonhummingbird/" aria-label="Documentation for Swift JSON Hummingbird">Documentation</a>
+  <a href="https://github.com/ThorFuchs/Swift-JSON-Hummingbird" aria-label="Source for Swift JSON Hummingbird">Source</a>
+</li>
+</ul>
+<div id="empty" role="status" hidden>No matching projects.<button>Clear filters</button></div>
+</main>
+<script>
+const theme = document.querySelector('#theme');
+const search = document.querySelector('input');
+const filters = [...document.querySelectorAll('nav button')];
+const projects = [...document.querySelectorAll('li')];
+const empty = document.querySelector('#empty');
+let selected = filters[0];
+function setDark(dark) {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  theme.setAttribute('aria-pressed', String(dark));
+}
+setDark(matchMedia('(prefers-color-scheme: dark)').matches);
+theme.onclick = () => setDark(document.documentElement.dataset.theme !== 'dark');
+theme.hidden = document.querySelector('.tools').hidden = false;
+function update() {
+  const terms = search.value.toLowerCase().trim().split(/\s+/);
+  for (const project of projects) {
+    const text = (project.querySelector('div').textContent + ' ' + project.dataset.terms).toLowerCase();
+    project.hidden = (selected !== filters[0] && project.dataset.group !== selected.textContent)
+      || !terms.every(term => text.includes(term));
+  }
+  empty.hidden = projects.some(project => !project.hidden);
+}
+for (const button of filters) button.onclick = () => {
+  selected.setAttribute('aria-pressed','false');
+  selected = button;
+  selected.setAttribute('aria-pressed','true');
+  update();
+};
+search.oninput = update;
+empty.querySelector('button').onclick = () => {
+  search.value = '';
+  filters[0].click();
+  search.focus();
+};
+document.addEventListener('keydown', event => {
+  if (event.key === '/' && event.target !== search && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    event.preventDefault();
+    search.focus();
+  }
+});
+</script>
+</body>
+</html>
