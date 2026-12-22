@@ -19,9 +19,9 @@ projects = [
     ("MD", "Engines", "Compile Markdown with code highlighting, math and diagrams.",
      "documentation/swiftmd/", "GFM Mermaid KaTeX", "M↓"),
     ("JSON", "Libraries", "Parse exact decimals, validate schemas and apply JSON patches.",
-     "", "streaming validation JSONPath", "json"),
+     "", "family streaming validation JSONPath", "json"),
     ("JSON-Macros", "Libraries", "Generate JSON coding for Swift models and check literals at compile time.",
-     "", "JSONCodable #json JSONPath compiler Codable", "json"),
+     "", "family JSONCodable #json JSONPath compiler Codable", "json"),
     ("CSV", "Libraries", "Read CSV rows and inspect parsing errors in Swift.",
      "documentation/csv/", "spreadsheet tables RFC 4180", "table"),
     ("GFM", "Libraries", "Parse GitHub Flavored Markdown into a typed syntax tree.",
@@ -35,9 +35,9 @@ projects = [
     ("MCP-SDK", "Integrations", "Build Model Context Protocol clients and servers.",
      "", "tools resources prompts", "mcp"),
     ("JSON-Hummingbird", "Integrations", "Validate JSON request bodies in Hummingbird applications.",
-     "", "HTTP server schema Hummingbird 2", "json"),
+     "", "family HTTP server schema Hummingbird 2", "json"),
     ("JSON-Vapor", "Integrations", "Handle JSON requests and responses in Vapor 4 and Vapor 5.",
-     "", "HTTP server schema validation routes", "json"),
+     "", "family HTTP server schema validation routes", "json"),
 ]
 
 
