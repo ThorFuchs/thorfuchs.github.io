@@ -12,7 +12,7 @@ Edit the project list in `build.py`. Use an empty path for a published landing p
 
 The generator embeds the SVG files from `marks/` into the page. Use the same mark for related packages and a simple symbol for projects without a distinct site identity. Verify both themes at desktop and mobile sizes.
 
-- [Math Engine](https://github.com/ThorFuchs/Swift-Math-Engine/blob/53b353e6571cb56c5fd2007ede55412dad4e16ac/Docs/Site/favicon.svg) uses the centered integral from the project favicon. The other parts of the equation are omitted at icon size.
+- [MathEngine](https://github.com/ThorFuchs/Swift-Math-Engine/blob/283ca8f1a037f2035a9eace2312ea6a1cca42a65/Examples/SwiftMathGallery/Sources/SwiftMathGallery/Resources/Brand.xcassets/EngineMark.imageset/EngineMark.svg) shares the white π on violet with the Gallery and the documentation site.
 - [Diagram Engine](https://thorfuchs.github.io/Swift-Diagram-Engine/assets/favicon.svg) uses the published diagram mark.
 - [Liquid](https://github.com/ThorFuchs/Swift-Liquid/blob/13b1b6208cb1033fc4b2522309a25dc1c077b5d4/Documentation/Site/favicon.svg) uses the drop from the site sources.
 - [JSON](https://github.com/ThorFuchs/Swift-JSON/blob/a872f764daa4e91f31b947b416213c6afc044cb1/Documentation/Site/favicon.svg), JSON Macros, JSON Hummingbird and JSON Vapor share the same braces.

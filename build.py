@@ -58,7 +58,7 @@ def row(suffix, category, purpose, path, terms, icon):
     if not re.fullmatch(r"[a-zA-Z0-9-]+", suffix) or not re.fullmatch(r"(?:documentation/[a-z0-9]+/)?", path):
         raise ValueError(suffix)
     repo = "Swift-" + suffix
-    title = repo.replace("-", " ")
+    title = "Swift MathEngine" if suffix == "Math-Engine" else repo.replace("-", " ")
     source = "https://github.com/ThorFuchs/" + repo
     docs = f"https://thorfuchs.github.io/{repo}/{path}"
     keywords = f"{repo} {repo.replace('-', '')} {terms}"
