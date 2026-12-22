@@ -4,10 +4,22 @@
 
 Run `python3 build.py`, then `python3 -m http.server 8000 --bind 127.0.0.1 --directory site`. Open the local site and check the filters, search (press /), theme toggle and project links. The generated HTML also works offline. Opening external documentation requires a connection.
 
-Edit the project list in `build.py`. Use a project-relative documentation path, an empty string for a live project homepage or `#documentation` for the public README. Verify the destination in a browser before switching to a Pages URL. Search covers the directory, including task keywords.
+## Adding a project
+
+Edit the project list in `build.py`. Use an empty path for a published landing page or the relative `documentation/<module>/` path for a DocC-only site. Check that the public URL displays the expected content in a browser, including a link into the reference. A successful preview build alone does not establish that a site is live. Check the source link as well. Search matches project names, repository names and task keywords.
+
+## Project marks
+
+The generator embeds the SVG files from `marks/` into the page. Use the same mark for related packages and a simple symbol for projects without a distinct site identity. Verify both themes at desktop and mobile sizes.
+
+- [Math Engine](https://github.com/ThorFuchs/Swift-Math-Engine/blob/53b353e6571cb56c5fd2007ede55412dad4e16ac/Docs/Site/favicon.svg) uses the centered integral from the project favicon. The other parts of the equation are omitted at icon size.
+- [Diagram Engine](https://thorfuchs.github.io/Swift-Diagram-Engine/assets/favicon.svg) uses the published diagram mark.
+- [Liquid](https://github.com/ThorFuchs/Swift-Liquid/blob/13b1b6208cb1033fc4b2522309a25dc1c077b5d4/Documentation/Site/favicon.svg) uses the drop from the site sources.
+- [JSON](https://github.com/ThorFuchs/Swift-JSON/blob/a872f764daa4e91f31b947b416213c6afc044cb1/Documentation/Site/favicon.svg), JSON Macros, JSON Hummingbird and JSON Vapor share the same braces.
+- [MCP SDK](https://thorfuchs.github.io/Swift-MCP-SDK/) uses the orange diamond embedded in the site header metadata.
 
 ## Publishing
 
-GitHub Pages publishes the root of `main`. Only the built page belongs at `index.html`. The Pages configuration excludes the README, template and generator. Keep the `github-pages` environment restricted to `main`.
+GitHub Pages publishes the root of `main`. Only the built page belongs at `index.html`. The Pages configuration excludes the README, template, source marks and generator. Keep the `github-pages` environment restricted to `main`.
 
 After editing the catalog or template, run `python3 build.py`, preview the result, and copy it with `cp site/index.html index.html`. Commit the updated homepage alongside the source change. The directory workflow checks the two files are identical and provides a preview artifact. GitHub's built-in Pages workflow handles deployment. Verify the homepage and a nested documentation link after publication.

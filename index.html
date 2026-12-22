@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 34 34'%3E%3Cstyle%3Epath%7Bstroke:%23162cda%7D@media(prefers-color-scheme:dark)%7Bpath%7Bstroke:%23a7b3ff%7D%7D%3C/style%3E%3Cpath fill='none' stroke-width='2' stroke-linejoin='round' d='M16 1 31 9 16 17 1 9ZM6 14l-5 2 15 8 15-8-5-2M6 21l-5 2 15 8 15-8-5-2'/%3E%3C/svg%3E">
 <title>Developer documentation · Swift Platform by ThorFuchs</title>
 <meta name="description" content="Find documentation and source code for Swift engines, libraries and integrations by ThorFuchs.">
 <style>
@@ -57,8 +58,10 @@ h2{font-size:clamp(22px,2.15vw,32px);font-weight:750;line-height:1.3;letter-spac
 .blue{background:#d9ecff;color:#0865cc}
 .green{background:#dcf7dc;color:#198532}
 .orange{background:#ffe5d1;color:#c04900}
-li:first-child .icon{font:38px system-ui}
-[data-theme=dark] .icon{filter:brightness(.88)}
+img.icon{width:100%;height:auto}
+.icon.mcp{padding:14%;background:#291e27}
+[data-theme=dark] .icon.mcp{background:#ffeadc}
+[data-theme=dark] span.icon{filter:brightness(.88)}
 #empty{text-align:center;padding:44px 0}
 #empty button{display:block;margin:12px auto;color:var(--link)}
 @media(max-width:980px){
@@ -73,7 +76,7 @@ li:first-child .icon{font:38px system-ui}
   label{width:100%}nav{width:100%;justify-content:space-between;gap:0}nav button{font-size:clamp(12px,3.55vw,16px);padding:10px 0}
   ul{margin:0}li{display:flex;flex-wrap:wrap;gap:8px 18px;padding:19px 0;align-items:flex-start}
   li div{width:calc(100% - 64px)}li a{font-size:15px;padding:4px 0}li a:first-of-type{margin-left:64px}
-  .icon{width:46px;font-size:22px}.icon svg{width:27px;height:27px}li:first-child .icon{font-size:28px}
+  .icon,img.icon{width:46px;font-size:22px}.icon svg{width:27px;height:27px}.icon.mcp{padding:6px}
 }
 @media(max-width:365px){li a:first-of-type{margin-left:0}header a svg+svg{display:none}.brand{font-size:clamp(17px,1.55vw,23px)}}
 </style>
@@ -81,9 +84,7 @@ li:first-child .icon{font:38px system-ui}
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0">
 <defs>
-<path id="drop" d="M12 2C10 6 4 12 4 15a8 8 0 0 0 16 0c0-3-6-9-8-13Z"/>
 <g id="table"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M2 9h20M2 15h20M12 4v16"/></g>
-<g id="nodes"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M12 8v4H5v3M12 12h7v3"/></g>
 </defs>
 </svg>
 <a class="skip" href="#projects">Skip to projects</a>
@@ -130,77 +131,95 @@ li:first-child .icon{font:38px system-ui}
   </label>
 </div>
 <ul id="projects" tabindex="-1">
-<li data-group="Engines" data-terms="formula rendering KaTeX MathML Typst fonts">
-  <span aria-hidden="true" class="icon purple">√</span>
+<li data-group="Engines" data-terms="Swift-Math-Engine SwiftMathEngine formula rendering KaTeX MathML Typst fonts Gallery SVG PDF OMML">
+  <img class="icon math" alt="" width="64" height="64" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxzdHlsZT5yZWN0e2ZpbGw6IzUxNDA5Nn1wYXRoe2ZpbGw6I2ZmZn1AbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOmRhcmspe3JlY3R7ZmlsbDojQjlBREY4fXBhdGh7ZmlsbDojMWExYjJifX08L3N0eWxlPgo8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOC41OCA0Mi4zNikgc2NhbGUoLjQpIj48cGF0aCBkPSJNMjAuNDEgMTEuNyBMMzguNTkgLTYxLjMgUTQ0IC04My4xMSA1Ny40MSAtODMuMTEgUTYwLjMgLTgzLjExIDYyLjA5IC04MS44IFE2My45MSAtODAuNSA2My45MSAtNzguNjEgUTYzLjkxIC03Ni4xMSA2Mi4zNCAtNzQuNDEgUTYwLjggLTcyLjcgNTguNyAtNzIuNyBRNTUuNTkgLTcyLjcgNTUuNTkgLTc1LjExIFE1NS41OSAtNzYuNjEgNTYuNSAtNzcuOCBRNTcuNDEgLTc5IDU3LjQxIC03OS4yIFE1Ny40MSAtODAgNTYuMyAtODAgUTUyLjggLTgwIDUwLjU5IC03NS42NCBRNDguNDEgLTcxLjMgNDYuMiAtNjIuMyBMMjcuOTEgMTEuMDkgUTI3IDE0LjU5IDI1LjcgMTcuNzMgUTI0LjQxIDIwLjg5IDIyLjMgMjQuMTQgUTIwLjIgMjcuMzkgMTYuOTUgMjkuMzQgUTEzLjcgMzEuMyA5LjcgMzEuMyBRNi44IDMxLjMgNSAzMCBRMy4yIDI4LjcgMy4yIDI2LjggUTMuMiAyNC4zIDQuNzUgMjIuNTkgUTYuMyAyMC44OSA4LjQxIDIwLjg5IFE5LjU5IDIwLjg5IDEwLjU1IDIxLjU5IFExMS41IDIyLjMgMTEuNSAyMy41IFExMS41IDI1LjIgMTAuNTkgMjYuMTQgUTkuNyAyNy4wOSA5LjcgMjcuMzkgUTkuNyAyOC4yIDEwLjggMjguMiBRMTQuMDkgMjguMiAxNi4xOSAyNC4xNCBRMTguMyAyMC4wOSAyMC40MSAxMS43IFoiLz48L2c+Cjwvc3ZnPgo=">
   <div><h2>Swift Math Engine</h2><p>Typeset LaTeX formulas with OpenType MATH and export editable math.</p></div>
-  <a href="https://github.com/ThorFuchs/Swift-Math-Engine#documentation" aria-label="Documentation for Swift Math Engine">Documentation</a>
+  <a href="https://thorfuchs.github.io/Swift-Math-Engine/" aria-label="Documentation for Swift Math Engine">Documentation</a>
   <a href="https://github.com/ThorFuchs/Swift-Math-Engine" aria-label="Source for Swift Math Engine">Source</a>
 </li>
-<li data-group="Engines" data-terms="Shopify CLI">
-  <span aria-hidden="true" class="icon teal"><svg viewBox="0 0 24 24"><use href="#drop"/></svg></span>
+<li data-group="Engines" data-terms="Swift-Diagram-Engine SwiftDiagramEngine Mermaid PlantUML Graphviz DOT Vega-Lite ECharts SVG gallery">
+  <img class="icon diagram" alt="" width="64" height="64" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxzdHlsZT4uYntmaWxsOiMwODY1NTB9LmZ7ZmlsbDojZmZmfS5se3N0cm9rZTojZmZmfUBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6ZGFyayl7LmJ7ZmlsbDojODFlNGMwfS5me2ZpbGw6IzE2MjEyYn0ubHtzdHJva2U6IzE2MjEyYn19PC9zdHlsZT4KPHJlY3QgY2xhc3M9ImIiIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0Ii8+CjxwYXRoIGNsYXNzPSJsIiBkPSJNMjAgMjBINDRNMjAgMjBWNDZINDQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNCIvPgo8Y2lyY2xlIGNsYXNzPSJmIiBjeD0iMjAiIGN5PSIyMCIgcj0iNyIvPjxyZWN0IGNsYXNzPSJmIiB4PSIzNyIgeT0iMTMiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxNCIgcng9IjMiLz48cmVjdCBjbGFzcz0iZiIgeD0iMzciIHk9IjM5IiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIHJ4PSIzIi8+Cjwvc3ZnPgo=">
+  <div><h2>Swift Diagram Engine</h2><p>Draw diagrams and charts from source code or tabular data.</p></div>
+  <a href="https://thorfuchs.github.io/Swift-Diagram-Engine/" aria-label="Documentation for Swift Diagram Engine">Documentation</a>
+  <a href="https://github.com/ThorFuchs/Swift-Diagram-Engine" aria-label="Source for Swift Diagram Engine">Source</a>
+</li>
+<li data-group="Engines" data-terms="Swift-Liquid SwiftLiquid Shopify CLI">
+  <img class="icon liquid" alt="" width="64" height="64" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxzdHlsZT5yZWN0e2ZpbGw6IzE1NUM5Nn1wYXRoe2ZpbGw6I2ZmZn1AbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOmRhcmspe3JlY3R7ZmlsbDojNzhCNEYyfXBhdGh7ZmlsbDojMTIxYjI3fX08L3N0eWxlPgo8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIvPgo8cGF0aCBkPSJNMzIgOWMtMS40IDAtMi43LjgtMy40IDJDMjIuMyAyMS44IDE1IDMxLjYgMTUgNDAuNSAxNSA1MC4yIDIyLjYgNTcgMzIgNTdzMTctNi44IDE3LTE2LjVjMC04LjktNy4zLTE4LjctMTMuNi0yOS41LS43LTEuMi0yLTItMy40LTJabS02IDMyLjVjMS42IDAgMi44IDEuMyAyLjggMi44IDAgMS43IDEuNSAzLjMgMy42IDMuOCAxLjUuNCAyLjQgMS45IDIgMy40LS40IDEuNS0xLjkgMi40LTMuNCAyLTQuNi0xLjItNy44LTQuOS03LjgtOS4yIDAtMS41IDEuMy0yLjggMi44LTIuOFoiLz4KPC9zdmc+Cg==">
   <div><h2>Swift Liquid</h2><p>Render Liquid templates from Swift or the command line.</p></div>
   <a href="https://thorfuchs.github.io/Swift-Liquid/" aria-label="Documentation for Swift Liquid">Documentation</a>
   <a href="https://github.com/ThorFuchs/Swift-Liquid" aria-label="Source for Swift Liquid">Source</a>
 </li>
-<li data-group="Engines" data-terms="publishing">
+<li data-group="Engines" data-terms="Swift-Typst SwiftTypst publishing">
   <span aria-hidden="true" class="icon blue">T</span>
   <div><h2>Swift Typst</h2><p>Compile Typst documents to PDF and preview changes in memory.</p></div>
   <a href="https://thorfuchs.github.io/Swift-Typst/documentation/swifttypst/" aria-label="Documentation for Swift Typst">Documentation</a>
   <a href="https://github.com/ThorFuchs/Swift-Typst" aria-label="Source for Swift Typst">Source</a>
 </li>
-<li data-group="Libraries" data-terms="streaming validation">
-  <span aria-hidden="true" class="icon orange">{ }</span>
-  <div><h2>Swift JSON</h2><p>Parse exact decimals, validate schemas and apply JSON patches.</p></div>
-  <a href="https://thorfuchs.github.io/Swift-JSON/" aria-label="Documentation for Swift JSON">Documentation</a>
-  <a href="https://github.com/ThorFuchs/Swift-JSON" aria-label="Source for Swift JSON">Source</a>
-</li>
-<li data-group="Libraries" data-terms="spreadsheet tables RFC 4180">
-  <span aria-hidden="true" class="icon green"><svg viewBox="0 0 24 24"><use href="#table"/></svg></span>
-  <div><h2>Swift CSV</h2><p>Read CSV rows and inspect parsing errors in Swift.</p></div>
-  <a href="https://thorfuchs.github.io/Swift-CSV/documentation/csv/" aria-label="Documentation for Swift CSV">Documentation</a>
-  <a href="https://github.com/ThorFuchs/Swift-CSV" aria-label="Source for Swift CSV">Source</a>
-</li>
-<li data-group="Engines" data-terms="GFM Mermaid KaTeX">
+<li data-group="Engines" data-terms="Swift-MD SwiftMD GFM Mermaid KaTeX">
   <span aria-hidden="true" class="icon blue">M↓</span>
   <div><h2>Swift MD</h2><p>Compile Markdown with code highlighting, math and diagrams.</p></div>
   <a href="https://thorfuchs.github.io/Swift-MD/documentation/swiftmd/" aria-label="Documentation for Swift MD">Documentation</a>
   <a href="https://github.com/ThorFuchs/Swift-MD" aria-label="Source for Swift MD">Source</a>
 </li>
-<li data-group="Libraries" data-terms="cmark AST">
+<li data-group="Libraries" data-terms="Swift-JSON SwiftJSON streaming validation JSONPath">
+  <img class="icon json" alt="" width="64" height="64" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHRpdGxlPlN3aWZ0IEpTT048L3RpdGxlPjxyZWN0IHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjkiIGZpbGw9IiM3YzMzNzYiLz48cGF0aCBkPSJNMTMgN2MtMyAwLTQgMS40LTQgNHYyLjJjMCAxLjYtLjcgMi41LTIuMiAyLjggMS41MDAuMyAyLjIwMCAxLjIwMCAyLjIwMCAyLjgwMFYyMWMwIDIuNjAwIDEgNCA0IDRNMTkgN2MzIDAgNCAxLjQwMCA0IDR2Mi4yMDBjMCAxLjYwMC43IDIuNTAwIDIuMjAwIDIuODAwLTEuNTAwLjMtMi4yMDAgMS4yMDAtMi4yMDAgMi44MDBWMjFjMCAyLjYwMC0xIDQtNCA0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi40MDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPgo=">
+  <div><h2>Swift JSON</h2><p>Parse exact decimals, validate schemas and apply JSON patches.</p></div>
+  <a href="https://thorfuchs.github.io/Swift-JSON/" aria-label="Documentation for Swift JSON">Documentation</a>
+  <a href="https://github.com/ThorFuchs/Swift-JSON" aria-label="Source for Swift JSON">Source</a>
+</li>
+<li data-group="Libraries" data-terms="Swift-JSON-Macros SwiftJSONMacros JSONCodable #json JSONPath compiler Codable">
+  <img class="icon json" alt="" width="64" height="64" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHRpdGxlPlN3aWZ0IEpTT048L3RpdGxlPjxyZWN0IHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjkiIGZpbGw9IiM3YzMzNzYiLz48cGF0aCBkPSJNMTMgN2MtMyAwLTQgMS40LTQgNHYyLjJjMCAxLjYtLjcgMi41LTIuMiAyLjggMS41MDAuMyAyLjIwMCAxLjIwMCAyLjIwMCAyLjgwMFYyMWMwIDIuNjAwIDEgNCA0IDRNMTkgN2MzIDAgNCAxLjQwMCA0IDR2Mi4yMDBjMCAxLjYwMC43IDIuNTAwIDIuMjAwIDIuODAwLTEuNTAwLjMtMi4yMDAgMS4yMDAtMi4yMDAgMi44MDBWMjFjMCAyLjYwMC0xIDQtNCA0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi40MDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPgo=">
+  <div><h2>Swift JSON Macros</h2><p>Generate JSON coding for Swift models and check literals at compile time.</p></div>
+  <a href="https://thorfuchs.github.io/Swift-JSON-Macros/" aria-label="Documentation for Swift JSON Macros">Documentation</a>
+  <a href="https://github.com/ThorFuchs/Swift-JSON-Macros" aria-label="Source for Swift JSON Macros">Source</a>
+</li>
+<li data-group="Libraries" data-terms="Swift-CSV SwiftCSV spreadsheet tables RFC 4180">
+  <span aria-hidden="true" class="icon green"><svg viewBox="0 0 24 24"><use href="#table"/></svg></span>
+  <div><h2>Swift CSV</h2><p>Read CSV rows and inspect parsing errors in Swift.</p></div>
+  <a href="https://thorfuchs.github.io/Swift-CSV/documentation/csv/" aria-label="Documentation for Swift CSV">Documentation</a>
+  <a href="https://github.com/ThorFuchs/Swift-CSV" aria-label="Source for Swift CSV">Source</a>
+</li>
+<li data-group="Libraries" data-terms="Swift-GFM SwiftGFM cmark AST">
   <span aria-hidden="true" class="icon purple">#</span>
   <div><h2>Swift GFM</h2><p>Parse GitHub Flavored Markdown into a typed syntax tree.</p></div>
   <a href="https://thorfuchs.github.io/Swift-GFM/documentation/swiftgfm/" aria-label="Documentation for Swift GFM">Documentation</a>
   <a href="https://github.com/ThorFuchs/Swift-GFM" aria-label="Source for Swift GFM">Source</a>
 </li>
-<li data-group="Libraries" data-terms="DOM SwiftSoup">
+<li data-group="Libraries" data-terms="Swift-HTML SwiftHTML DOM SwiftSoup">
   <span aria-hidden="true" class="icon teal">‹/›</span>
   <div><h2>Swift HTML</h2><p>Query and transform HTML documents with Swift.</p></div>
   <a href="https://thorfuchs.github.io/Swift-HTML/documentation/swifthtml/" aria-label="Documentation for Swift HTML">Documentation</a>
   <a href="https://github.com/ThorFuchs/Swift-HTML" aria-label="Source for Swift HTML">Source</a>
 </li>
-<li data-group="Libraries" data-terms="settings">
+<li data-group="Libraries" data-terms="Swift-TOML SwiftTOML settings">
   <span aria-hidden="true" class="icon orange">[ ]</span>
   <div><h2>Swift TOML</h2><p>Parse TOML configuration files into exact JSON values.</p></div>
   <a href="https://thorfuchs.github.io/Swift-TOML/documentation/toml/" aria-label="Documentation for Swift TOML">Documentation</a>
   <a href="https://github.com/ThorFuchs/Swift-TOML" aria-label="Source for Swift TOML">Source</a>
 </li>
-<li data-group="Libraries" data-terms="configuration JSON">
+<li data-group="Libraries" data-terms="Swift-YAML SwiftYAML configuration JSON">
   <span aria-hidden="true" class="icon purple">Y</span>
   <div><h2>Swift YAML</h2><p>Read YAML 1.2 documents using the core schema.</p></div>
   <a href="https://thorfuchs.github.io/Swift-YAML/documentation/yaml/" aria-label="Documentation for Swift YAML">Documentation</a>
   <a href="https://github.com/ThorFuchs/Swift-YAML" aria-label="Source for Swift YAML">Source</a>
 </li>
-<li data-group="Integrations" data-terms="tools resources prompts">
-  <span aria-hidden="true" class="icon green"><svg viewBox="0 0 24 24"><use href="#nodes"/></svg></span>
+<li data-group="Integrations" data-terms="Swift-MCP-SDK SwiftMCPSDK tools resources prompts">
+  <img class="icon mcp" alt="" width="64" height="64" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZmlsbD0iI2U3Nzg0NSIgZD0iTTMyIDQgNjAgMzIgMzIgNjAgNCAzMnoiLz48L3N2Zz4=">
   <div><h2>Swift MCP SDK</h2><p>Build Model Context Protocol clients and servers.</p></div>
   <a href="https://thorfuchs.github.io/Swift-MCP-SDK/" aria-label="Documentation for Swift MCP SDK">Documentation</a>
   <a href="https://github.com/ThorFuchs/Swift-MCP-SDK" aria-label="Source for Swift MCP SDK">Source</a>
 </li>
-<li data-group="Integrations" data-terms="HTTP server schema">
-  <span aria-hidden="true" class="icon purple">↔</span>
+<li data-group="Integrations" data-terms="Swift-JSON-Hummingbird SwiftJSONHummingbird HTTP server schema Hummingbird 2">
+  <img class="icon json" alt="" width="64" height="64" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHRpdGxlPlN3aWZ0IEpTT048L3RpdGxlPjxyZWN0IHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjkiIGZpbGw9IiM3YzMzNzYiLz48cGF0aCBkPSJNMTMgN2MtMyAwLTQgMS40LTQgNHYyLjJjMCAxLjYtLjcgMi41LTIuMiAyLjggMS41MDAuMyAyLjIwMCAxLjIwMCAyLjIwMCAyLjgwMFYyMWMwIDIuNjAwIDEgNCA0IDRNMTkgN2MzIDAgNCAxLjQwMCA0IDR2Mi4yMDBjMCAxLjYwMC43IDIuNTAwIDIuMjAwIDIuODAwLTEuNTAwLjMtMi4yMDAgMS4yMDAtMi4yMDAgMi44MDBWMjFjMCAyLjYwMC0xIDQtNCA0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi40MDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPgo=">
   <div><h2>Swift JSON Hummingbird</h2><p>Validate JSON request bodies in Hummingbird applications.</p></div>
-  <a href="https://thorfuchs.github.io/Swift-JSON-Hummingbird/documentation/jsonhummingbird/" aria-label="Documentation for Swift JSON Hummingbird">Documentation</a>
+  <a href="https://thorfuchs.github.io/Swift-JSON-Hummingbird/" aria-label="Documentation for Swift JSON Hummingbird">Documentation</a>
   <a href="https://github.com/ThorFuchs/Swift-JSON-Hummingbird" aria-label="Source for Swift JSON Hummingbird">Source</a>
+</li>
+<li data-group="Integrations" data-terms="Swift-JSON-Vapor SwiftJSONVapor HTTP server schema validation routes">
+  <img class="icon json" alt="" width="64" height="64" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHRpdGxlPlN3aWZ0IEpTT048L3RpdGxlPjxyZWN0IHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjkiIGZpbGw9IiM3YzMzNzYiLz48cGF0aCBkPSJNMTMgN2MtMyAwLTQgMS40LTQgNHYyLjJjMCAxLjYtLjcgMi41LTIuMiAyLjggMS41MDAuMyAyLjIwMCAxLjIwMCAyLjIwMCAyLjgwMFYyMWMwIDIuNjAwIDEgNCA0IDRNMTkgN2MzIDAgNCAxLjQwMCA0IDR2Mi4yMDBjMCAxLjYwMC43IDIuNTAwIDIuMjAwIDIuODAwLTEuNTAwLjMtMi4yMDAgMS4yMDAtMi4yMDAgMi44MDBWMjFjMCAyLjYwMC0xIDQtNCA0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi40MDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPgo=">
+  <div><h2>Swift JSON Vapor</h2><p>Handle JSON requests and responses in Vapor 4 and Vapor 5.</p></div>
+  <a href="https://thorfuchs.github.io/Swift-JSON-Vapor/" aria-label="Documentation for Swift JSON Vapor">Documentation</a>
+  <a href="https://github.com/ThorFuchs/Swift-JSON-Vapor" aria-label="Source for Swift JSON Vapor">Source</a>
 </li>
 </ul>
 <div id="empty" role="status" hidden>No matching projects.<button>Clear filters</button></div>
@@ -222,7 +241,7 @@ theme.hidden = document.querySelector('.tools').hidden = false;
 function update() {
   const terms = search.value.toLowerCase().trim().split(/\s+/);
   for (const project of projects) {
-    const text = (project.querySelector('div').textContent + ' ' + project.dataset.terms).toLowerCase();
+    const text = (project.querySelector('h2').textContent + ' ' + project.querySelector('p').textContent + ' ' + project.dataset.terms).toLowerCase();
     project.hidden = (selected !== filters[0] && project.dataset.group !== selected.textContent)
       || !terms.every(term => text.includes(term));
   }
