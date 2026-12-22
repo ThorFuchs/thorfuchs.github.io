@@ -18,6 +18,8 @@ projects = [
      "documentation/swifttypst/", "publishing", "T"),
     ("MD", "Engines", "Compile Markdown with code highlighting, math and diagrams.",
      "documentation/swiftmd/", "GFM Mermaid KaTeX", "M↓"),
+    ("Content-Collections", "Libraries", "Validate content files and build snapshots for apps, websites and the command line.",
+     "", "swift-content Markdown Liquid front matter static site Vapor CLI", "collections"),
     ("JSON", "Libraries", "Parse exact decimals, validate schemas and apply JSON patches.",
      "", "family streaming validation JSONPath", "json"),
     ("JSON-Macros", "Libraries", "Generate JSON coding for Swift models and check literals at compile time.",
@@ -43,7 +45,7 @@ projects = [
 
 def project_icon(icon):
     # Isolate each SVG's styles and keep the directory usable as a single file.
-    if icon in {"math", "diagram", "liquid", "json", "mcp"}:
+    if icon in {"collections", "math", "diagram", "liquid", "json", "mcp"}:
         data = (ROOT / "marks" / f"{icon}.svg").read_bytes()
         encoded = b64encode(data).decode("ascii")
         return f'<img class="icon {icon}" alt="" width="64" height="64" src="data:image/svg+xml;base64,{encoded}">'
