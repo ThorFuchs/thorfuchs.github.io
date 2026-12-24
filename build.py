@@ -5,47 +5,49 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent
-# Repository suffix, category, purpose, documentation path, search terms, icon.
+# Repository name, category, purpose, documentation path, search terms, icon.
 # A blank path opens a project site. DocC-only sites use their direct module URL.
 projects = [
-    ("Math-Engine", "Engines", "Typeset LaTeX formulas with OpenType MATH and export editable math.",
+    ("Swift-Math-Engine", "Engines", "Typeset LaTeX formulas with OpenType MATH and export editable math.",
      "", "formula rendering KaTeX MathML Typst fonts Gallery SVG PDF OMML", "math"),
-    ("Diagram-Engine", "Engines", "Draw diagrams and charts from source code or tabular data.",
+    ("Swift-Diagram-Engine", "Engines", "Draw diagrams and charts from source code or tabular data.",
      "", "Mermaid PlantUML Graphviz DOT Vega-Lite ECharts SVG gallery", "diagram"),
-    ("Liquid", "Engines", "Render Liquid templates from Swift or the command line.",
+    ("Swift-Liquid", "Engines", "Render Liquid templates from Swift or the command line.",
      "", "Shopify CLI", "liquid"),
-    ("Typst", "Engines", "Compile Typst documents to PDF and preview changes in memory.",
+    ("Swift-Typst", "Engines", "Compile Typst documents to PDF and preview changes in memory.",
      "documentation/swifttypst/", "publishing", "T"),
-    ("MD", "Engines", "Compile Markdown with code highlighting, math and diagrams.",
+    ("Swift-MD", "Engines", "Compile Markdown with code highlighting, math and diagrams.",
      "documentation/swiftmd/", "GFM Mermaid KaTeX", "M↓"),
-    ("Content-Collections", "Libraries", "Validate content files and build snapshots for apps, websites and the command line.",
+    ("Swift-Content-Collections", "Libraries", "Validate content files and build snapshots for apps, websites and the command line.",
      "", "swift-content Markdown Liquid front matter static site Vapor CLI", "collections"),
-    ("JSON", "Libraries", "Parse exact decimals, validate schemas and apply JSON patches.",
+    ("Swift-JSON", "Libraries", "Parse exact decimals, validate schemas and apply JSON patches.",
      "", "family streaming validation JSONPath", "json"),
-    ("JSON-Macros", "Libraries", "Generate JSON coding for Swift models and check literals at compile time.",
+    ("Swift-JSON-Macros", "Libraries", "Generate JSON coding for Swift models and check literals at compile time.",
      "", "family JSONCodable #json JSONPath compiler Codable", "json"),
-    ("CSV", "Libraries", "Read CSV rows and inspect parsing errors in Swift.",
+    ("Swift-CSV", "Libraries", "Read CSV rows and inspect parsing errors in Swift.",
      "documentation/csv/", "spreadsheet tables RFC 4180", "table"),
-    ("GFM", "Libraries", "Parse GitHub Flavored Markdown into a typed syntax tree.",
+    ("Swift-GFM", "Libraries", "Parse GitHub Flavored Markdown into a typed syntax tree.",
      "documentation/swiftgfm/", "cmark AST", "#"),
-    ("HTML", "Libraries", "Query and transform HTML documents with Swift.",
+    ("Swift-HTML", "Libraries", "Query and transform HTML documents with Swift.",
      "documentation/swifthtml/", "DOM SwiftSoup", "‹/›"),
-    ("TOML", "Libraries", "Parse TOML configuration files into exact JSON values.",
+    ("Swift-TOML", "Libraries", "Parse TOML configuration files into exact JSON values.",
      "documentation/toml/", "settings", "[ ]"),
-    ("YAML", "Libraries", "Read YAML 1.2 documents using the core schema.",
+    ("Swift-YAML", "Libraries", "Read YAML 1.2 documents using the core schema.",
      "documentation/yaml/", "configuration JSON", "Y"),
-    ("MCP-SDK", "Integrations", "Build Model Context Protocol clients and servers.",
+    ("CirclePost", "Libraries", "Send encrypted messages in small groups. Development preview.",
+     "", "protocol MLS chat messaging end-to-end encryption Swift Kotlin Rust SDK server Cloudflare", "circlepost"),
+    ("Swift-MCP-SDK", "Integrations", "Build Model Context Protocol clients and servers.",
      "", "tools resources prompts", "mcp"),
-    ("JSON-Hummingbird", "Integrations", "Validate JSON request bodies in Hummingbird applications.",
+    ("Swift-JSON-Hummingbird", "Integrations", "Validate JSON request bodies in Hummingbird applications.",
      "", "family HTTP server schema Hummingbird 2", "json"),
-    ("JSON-Vapor", "Integrations", "Handle JSON requests and responses in Vapor 4 and Vapor 5.",
+    ("Swift-JSON-Vapor", "Integrations", "Handle JSON requests and responses in Vapor 4 and Vapor 5.",
      "", "family HTTP server schema validation routes", "json"),
 ]
 
 
 def project_icon(icon):
     # Isolate each SVG's styles and keep the directory usable as a single file.
-    if icon in {"collections", "math", "diagram", "liquid", "json", "mcp"}:
+    if icon in {"circlepost", "collections", "math", "diagram", "liquid", "json", "mcp"}:
         data = (ROOT / "marks" / f"{icon}.svg").read_bytes()
         encoded = b64encode(data).decode("ascii")
         return f'<img class="icon {icon}" alt="" width="64" height="64" src="data:image/svg+xml;base64,{encoded}">'
@@ -56,11 +58,10 @@ def project_icon(icon):
     return f'<span aria-hidden="true" class="icon {color}">{label}</span>'
 
 
-def row(suffix, category, purpose, path, terms, icon):
-    if not re.fullmatch(r"[a-zA-Z0-9-]+", suffix) or not re.fullmatch(r"(?:documentation/[a-z0-9]+/)?", path):
-        raise ValueError(suffix)
-    repo = "Swift-" + suffix
-    title = "Swift MathEngine" if suffix == "Math-Engine" else repo.replace("-", " ")
+def row(repo, category, purpose, path, terms, icon):
+    if not re.fullmatch(r"[a-zA-Z0-9-]+", repo) or not re.fullmatch(r"(?:documentation/[a-z0-9]+/)?", path):
+        raise ValueError(repo)
+    title = "Swift MathEngine" if repo == "Swift-Math-Engine" else repo.replace("-", " ")
     source = "https://github.com/ThorFuchs/" + repo
     docs = f"https://thorfuchs.github.io/{repo}/{path}"
     keywords = f"{repo} {repo.replace('-', '')} {terms}"

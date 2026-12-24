@@ -6,7 +6,7 @@ Run `python3 build.py`, then `python3 -m http.server 8000 --bind 127.0.0.1 --dir
 
 ## Adding a project
 
-Edit the project list in `build.py`. Use an empty path for a published landing page or the relative `documentation/<module>/` path for a DocC-only site. Check that the public URL displays the expected content in a browser, including a link into the reference. A successful preview build alone does not establish that a site is live. Check the source link as well. Search matches project names, repository names and task keywords.
+Edit the project list in `build.py`. Enter the full repository name, such as `Swift-JSON` or `CirclePost`. Use an empty path for a published landing page or the relative `documentation/<module>/` path for a DocC-only site. Check that the public URL displays the expected content in a browser, including a link into the reference. A successful preview build alone does not establish that a site is live. Check the source link as well. Search matches project names, repository names and task keywords.
 
 ## Project marks
 
@@ -18,6 +18,7 @@ The generator embeds the SVG files from `marks/` into the page. Use the same mar
 - [Liquid](https://github.com/ThorFuchs/Swift-Liquid/blob/13b1b6208cb1033fc4b2522309a25dc1c077b5d4/Documentation/Site/favicon.svg) uses the drop from the site sources.
 - [JSON](https://github.com/ThorFuchs/Swift-JSON/blob/a872f764daa4e91f31b947b416213c6afc044cb1/Documentation/Site/favicon.svg), JSON Macros, JSON Hummingbird and JSON Vapor share the same braces.
 - [MCP SDK](https://thorfuchs.github.io/Swift-MCP-SDK/) uses the orange diamond embedded in the site header metadata.
+- [CirclePost](https://github.com/ThorFuchs/CirclePost/blob/7903aab1df3140b7ca28c55dba6024c4bae197e7/frame/icon.svg) uses the sealed circle that all CirclePost sites share. One entry opens the start page, which links to the protocol, SDK, server and Cloudflare example.
 
 ## Publishing
 
