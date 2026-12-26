@@ -42,12 +42,16 @@ projects = [
      "", "family HTTP server schema Hummingbird 2", "json"),
     ("Swift-JSON-Vapor", "Integrations", "Handle JSON requests and responses in Vapor 4 and Vapor 5.",
      "", "family HTTP server schema validation routes", "json"),
+    ("homebrew-tap", "Tools", "Check and change JSON and render Liquid templates from the terminal.",
+     "", "command line jnc lqc swift-json liquid brew install macOS Linux", "cli"),
 ]
+# Titles that differ from the repository name.
+titles = {"Swift-Math-Engine": "Swift MathEngine", "homebrew-tap": "Swift CLI tools"}
 
 
 def project_icon(icon):
     # Isolate each SVG's styles and keep the directory usable as a single file.
-    if icon in {"circlepost", "collections", "math", "diagram", "liquid", "json", "mcp"}:
+    if icon in {"circlepost", "collections", "math", "diagram", "liquid", "json", "mcp", "cli"}:
         data = (ROOT / "marks" / f"{icon}.svg").read_bytes()
         encoded = b64encode(data).decode("ascii")
         return f'<img class="icon {icon}" alt="" width="64" height="64" src="data:image/svg+xml;base64,{encoded}">'
@@ -61,7 +65,7 @@ def project_icon(icon):
 def row(repo, category, purpose, path, terms, icon):
     if not re.fullmatch(r"[a-zA-Z0-9-]+", repo) or not re.fullmatch(r"(?:documentation/[a-z0-9]+/)?", path):
         raise ValueError(repo)
-    title = "Swift MathEngine" if repo == "Swift-Math-Engine" else repo.replace("-", " ")
+    title = titles.get(repo, repo.replace("-", " "))
     source = "https://github.com/ThorFuchs/" + repo
     docs = f"https://thorfuchs.github.io/{repo}/{path}"
     keywords = f"{repo} {repo.replace('-', '')} {terms}"

@@ -19,6 +19,7 @@ The generator embeds the SVG files from `marks/` into the page. Use the same mar
 - [JSON](https://github.com/ThorFuchs/Swift-JSON/blob/a872f764daa4e91f31b947b416213c6afc044cb1/Documentation/Site/favicon.svg), JSON Macros, JSON Hummingbird and JSON Vapor share the same braces.
 - [MCP SDK](https://thorfuchs.github.io/Swift-MCP-SDK/) uses the orange diamond embedded in the site header metadata.
 - [CirclePost](https://github.com/ThorFuchs/CirclePost/blob/7903aab1df3140b7ca28c55dba6024c4bae197e7/frame/icon.svg) uses the sealed circle that all CirclePost sites share. One entry opens the start page, which links to the protocol, SDK, server and Cloudflare example.
+- [CLI tools](https://github.com/ThorFuchs/homebrew-tap/blob/main/Site/assets/favicon.svg) uses the prompt mark from the site of the Homebrew tap. When a tool is added there, add its command name to the search terms and check that the description still fits.
 
 ## Publishing
 
