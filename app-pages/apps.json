@@ -1,0 +1,13 @@
+{
+  "operator": "Thorsten Fuchs",
+  "address": "",
+  "email": "",
+  "apps": [
+    {
+      "path": "typedocs",
+      "name": "TypeDocs",
+      "devices": {"en": "Mac, iPad and iPhone", "de": "Mac, iPad und iPhone"},
+      "policyDate": "2026-12-26"
+    }
+  ]
+}
