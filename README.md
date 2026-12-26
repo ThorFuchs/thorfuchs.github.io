@@ -8,6 +8,20 @@ Run `python3 build.py`, then `python3 -m http.server 8000 --bind 127.0.0.1 --dir
 
 Edit the project list in `build.py`. Enter the full repository name, such as `Swift-JSON` or `CirclePost`. Use an empty path for a published landing page or the relative `documentation/<module>/` path for a DocC-only site. Check that the public URL displays the expected content in a browser, including a link into the reference. A successful preview build alone does not establish that a site is live. Check the source link as well. Search matches project names, repository names and task keywords.
 
+## App support and privacy pages
+
+Every app has a support page and a privacy policy, in English and German, at an address that never changes, because the App Store and the app itself link to it:
+
+| Page | English | German |
+| --- | --- | --- |
+| All apps | `/apps/` | `/apps/de/` |
+| Support | `/apps/<path>/support/` | `/apps/<path>/de/support/` |
+| Privacy | `/apps/<path>/privacy/` | `/apps/<path>/de/privacy/` |
+
+`app-pages/apps.json` lists the apps with the operator and the contact address. `app-pages/shared/` holds the text that is the same for every app: contact, crash reports, support mail, this website and your rights. To add an app, add an entry with its path, name, devices and policy date, and a folder with `privacy.en.html`, `privacy.de.html`, `support.en.html` and `support.de.html`. The first line of a privacy file is the summary at the top of the page. The policy must match what the app does; change its date when it changes.
+
+Run `python3 build_apps.py`, preview `site/apps`, then publish with `rm -rf apps && cp -R site/apps apps` and commit the result with the source. The build stops on unknown placeholders, broken links and languages with different sections. Don't create a repository named `apps`: its Pages site would take over the address.
+
 ## Project marks
 
 The generator embeds the SVG files from `marks/` into the page. Use the same mark for related packages and a simple symbol for projects without a distinct site identity. Verify both themes at desktop and mobile sizes.
@@ -22,6 +36,6 @@ The generator embeds the SVG files from `marks/` into the page. Use the same mar
 
 ## Publishing
 
-GitHub Pages publishes the root of `main`. Only the built page belongs at `index.html`. The Pages configuration excludes the README, template, source marks and generator. Keep the `github-pages` environment restricted to `main`.
+GitHub Pages publishes the root of `main`. Only built pages belong at `index.html` and in `apps/`. The Pages configuration excludes the README, template, source marks and generator. Keep the `github-pages` environment restricted to `main`.
 
 After editing the catalog or template, run `python3 build.py`, preview the result, and copy it with `cp site/index.html index.html`. Commit the updated homepage alongside the source change. The directory workflow checks the two files are identical and provides a preview artifact. GitHub's built-in Pages workflow handles deployment. Verify the homepage and a nested documentation link after publication.
