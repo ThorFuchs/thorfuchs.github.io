@@ -59,8 +59,6 @@ h2{font-size:clamp(22px,2.15vw,32px);font-weight:750;line-height:1.3;letter-spac
 .green{background:#dcf7dc;color:#198532}
 .orange{background:#ffe5d1;color:#c04900}
 img.icon{width:100%;height:auto}
-.icon.mcp{padding:14%;background:#291e27}
-[data-theme=dark] .icon.mcp{background:#ffeadc}
 [data-theme=dark] span.icon{filter:brightness(.88)}
 #empty{text-align:center;padding:44px 0}
 #empty button{display:block;margin:12px auto;color:var(--link)}
@@ -76,7 +74,7 @@ img.icon{width:100%;height:auto}
   label{width:100%}nav{width:100%;justify-content:space-between;gap:0}nav button{font-size:clamp(12px,3.55vw,16px);padding:10px 0}
   ul{margin:0}li{display:flex;flex-wrap:wrap;gap:8px 18px;padding:19px 0;align-items:flex-start}
   li div{width:calc(100% - 64px)}li a{font-size:15px;padding:4px 0}li a:first-of-type{margin-left:64px}
-  .icon,img.icon{width:46px;font-size:22px}.icon svg{width:27px;height:27px}.icon.mcp{padding:6px}
+  .icon,img.icon{width:46px;font-size:22px}.icon svg{width:27px;height:27px}
 }
 @media(max-width:365px){li a:first-of-type{margin-left:0}header a svg+svg{display:none}.brand{font-size:clamp(17px,1.55vw,23px)}}
 </style>
@@ -150,10 +148,10 @@ img.icon{width:100%;height:auto}
   <a href="https://thorfuchs.github.io/Swift-Liquid/" aria-label="Documentation for Swift Liquid">Documentation</a>
   <a href="https://github.com/ThorFuchs/Swift-Liquid" aria-label="Source for Swift Liquid">Source</a>
 </li>
-<li data-group="Engines" data-terms="Swift-Typst SwiftTypst publishing">
-  <span aria-hidden="true" class="icon blue">T</span>
+<li data-group="Engines" data-terms="Swift-Typst SwiftTypst publishing PDF SVG HTML editor completion">
+  <img class="icon typst" alt="" width="64" height="64" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHN0eWxlPnJlY3R7ZmlsbDojMTE2Yzc4fXBhdGh7ZmlsbDojZjZmYWZjfUBtZWRpYShwcmVmZXJzLWNvbG9yLXNjaGVtZTpkYXJrKXtyZWN0e2ZpbGw6IzdjYmZjYn1wYXRoe2ZpbGw6IzE0MWUyN319PC9zdHlsZT48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI5Ii8+PHBhdGggZD0iTTcgN2gxOHY2aC0xLjYwMHEtLjQtMy42MDAtMy40MDAtMy44MDBoLTJWMjJxMCAxLjcwMCAyLjIwMCAxLjkwMFYyNWgtOC40MDB2LTEuMTAwUTE0IDIzLjcwMCAxNCAyMlY5LjIwMGgtMnEtMyAuMi0zLjQwMCAzLjgwMEg3eiIvPjwvc3ZnPgo=">
   <div><h2>Swift Typst</h2><p>Compile Typst documents to PDF and preview changes in memory.</p></div>
-  <a href="https://thorfuchs.github.io/Swift-Typst/documentation/swifttypst/" aria-label="Documentation for Swift Typst">Documentation</a>
+  <a href="https://thorfuchs.github.io/Swift-Typst/" aria-label="Documentation for Swift Typst">Documentation</a>
   <a href="https://github.com/ThorFuchs/Swift-Typst" aria-label="Source for Swift Typst">Source</a>
 </li>
 <li data-group="Engines" data-terms="Swift-MD SwiftMD GFM Mermaid KaTeX">
@@ -179,6 +177,18 @@ img.icon{width:100%;height:auto}
   <div><h2>Swift JSON Macros</h2><p>Generate JSON coding for Swift models and check literals at compile time.</p></div>
   <a href="https://thorfuchs.github.io/Swift-JSON-Macros/" aria-label="Documentation for Swift JSON Macros">Documentation</a>
   <a href="https://github.com/ThorFuchs/Swift-JSON-Macros" aria-label="Source for Swift JSON Macros">Source</a>
+</li>
+<li data-group="Libraries" data-terms="Swift-Pivot SwiftPivot pivot table cross table aggregate statistics data preparation">
+  <img class="icon pivot" alt="" width="64" height="64" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzZCNTIwMCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y2REM4QyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIxMSIgeT0iMTMiIHdpZHRoPSI0MiIgaGVpZ2h0PSIzOCIgcng9IjUiLz48cGF0aCBkPSJNMTEgMjVINTNNMjUgMTNWNTEiLz48L2c+PGcgZmlsbD0iI0VCQkU0NSI+PHJlY3QgeD0iMzAiIHk9IjM0IiB3aWR0aD0iNiIgaGVpZ2h0PSIxMiIgcng9IjEuNSIvPjxyZWN0IHg9IjQxIiB5PSIyOSIgd2lkdGg9IjYiIGhlaWdodD0iMTciIHJ4PSIxLjUiLz48L2c+PC9zdmc+Cg==">
+  <div><h2>Swift Pivot</h2><p>Group, bin and compare rows to get the exact table a chart needs.</p></div>
+  <a href="https://thorfuchs.github.io/Swift-Pivot/" aria-label="Documentation for Swift Pivot">Documentation</a>
+  <a href="https://github.com/ThorFuchs/Swift-Pivot" aria-label="Source for Swift Pivot">Source</a>
+</li>
+<li data-group="Libraries" data-terms="Swift-XLSX SwiftXLSX Excel Numbers spreadsheet sheets cells">
+  <img class="icon xlsx" alt="" width="64" height="64" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHN0eWxlPnJlY3R7ZmlsbDojNWU0YTNjfXBhdGh7c3Ryb2tlOiNmY2Y4ZjV9QG1lZGlhKHByZWZlcnMtY29sb3Itc2NoZW1lOmRhcmspe3JlY3R7ZmlsbDojZTNjOWI1fXBhdGh7c3Ryb2tlOiMxZDE2MTF9fTwvc3R5bGU+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOSIvPjxwYXRoIGQ9Ik04IDhoMTZ2MTZIOHpNOCAxMy4zaDE2TTggMTguN2gxNk0xNCA4djE2IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPgo=">
+  <div><h2>Swift XLSX</h2><p>Read .xlsx workbooks with exact numbers, dates and formulas.</p></div>
+  <a href="https://thorfuchs.github.io/Swift-XLSX/" aria-label="Documentation for Swift XLSX">Documentation</a>
+  <a href="https://github.com/ThorFuchs/Swift-XLSX" aria-label="Source for Swift XLSX">Source</a>
 </li>
 <li data-group="Libraries" data-terms="Swift-CSV SwiftCSV spreadsheet tables RFC 4180">
   <span aria-hidden="true" class="icon green"><svg viewBox="0 0 24 24"><use href="#table"/></svg></span>
@@ -215,12 +225,6 @@ img.icon{width:100%;height:auto}
   <div><h2>CirclePost</h2><p>Send encrypted messages in small groups. Development preview.</p></div>
   <a href="https://thorfuchs.github.io/CirclePost/" aria-label="Documentation for CirclePost">Documentation</a>
   <a href="https://github.com/ThorFuchs/CirclePost" aria-label="Source for CirclePost">Source</a>
-</li>
-<li data-group="Integrations" data-terms="Swift-MCP-SDK SwiftMCPSDK tools resources prompts">
-  <img class="icon mcp" alt="" width="64" height="64" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZmlsbD0iI2U3Nzg0NSIgZD0iTTMyIDQgNjAgMzIgMzIgNjAgNCAzMnoiLz48L3N2Zz4=">
-  <div><h2>Swift MCP SDK</h2><p>Build Model Context Protocol clients and servers.</p></div>
-  <a href="https://thorfuchs.github.io/Swift-MCP-SDK/" aria-label="Documentation for Swift MCP SDK">Documentation</a>
-  <a href="https://github.com/ThorFuchs/Swift-MCP-SDK" aria-label="Source for Swift MCP SDK">Source</a>
 </li>
 <li data-group="Integrations" data-terms="Swift-JSON-Hummingbird SwiftJSONHummingbird family HTTP server schema Hummingbird 2">
   <img class="icon json" alt="" width="64" height="64" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHRpdGxlPlN3aWZ0IEpTT048L3RpdGxlPjxyZWN0IHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjkiIGZpbGw9IiM3YzMzNzYiLz48cGF0aCBkPSJNMTMgN2MtMyAwLTQgMS40LTQgNHYyLjJjMCAxLjYtLjcgMi41LTIuMiAyLjggMS41MDAuMyAyLjIwMCAxLjIwMCAyLjIwMCAyLjgwMFYyMWMwIDIuNjAwIDEgNCA0IDRNMTkgN2MzIDAgNCAxLjQwMCA0IDR2Mi4yMDBjMCAxLjYwMC43IDIuNTAwIDIuMjAwIDIuODAwLTEuNTAwLjMtMi4yMDAgMS4yMDAtMi4yMDAgMi44MDBWMjFjMCAyLjYwMC0xIDQtNCA0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi40MDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPgo=">
