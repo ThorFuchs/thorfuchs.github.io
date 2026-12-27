@@ -26,6 +26,12 @@ projects = [
      "", "family JSONCodable #json JSONPath compiler Codable", "json"),
     ("Swift-Pivot", "Libraries", "Group, bin and compare rows to get the exact table a chart needs.",
      "", "pivot table cross table aggregate statistics data preparation", "pivot"),
+    ("Swift-Highlight", "Libraries", "Color source code in 81 languages for websites and SwiftUI.",
+     "", "syntax highlighting themes editor highlight.js attributed string", "highlight"),
+    ("Swift-MCPFS", "Libraries", "Read the resources, tools and skills of MCP servers as files.",
+     "", "Model Context Protocol filesystem FUSE mount agents", "mcpfs"),
+    ("Swift-MCP-Extensions", "Libraries", "Add tool checks, durable tasks, HTTP hosting and traces to MCP servers.",
+     "", "Model Context Protocol SDK schema validation Hummingbird OpenTelemetry SQLite", "mcp-extensions"),
     ("Swift-XLSX", "Libraries", "Read .xlsx workbooks with exact numbers, dates and formulas.",
      "", "Excel Numbers spreadsheet sheets cells", "xlsx"),
     ("Swift-CSV", "Libraries", "Read CSV rows and inspect parsing errors in Swift.",
@@ -53,7 +59,8 @@ titles = {"Swift-Math-Engine": "Swift MathEngine", "homebrew-tap": "Swift CLI to
 
 def project_icon(icon):
     # Isolate each SVG's styles and keep the directory usable as a single file.
-    if icon in {"circlepost", "collections", "math", "diagram", "liquid", "json", "cli", "typst", "pivot", "xlsx"}:
+    if icon in {"circlepost", "collections", "math", "diagram", "liquid", "json", "cli", "typst", "pivot", "xlsx",
+                "highlight", "mcpfs", "mcp-extensions"}:
         data = (ROOT / "marks" / f"{icon}.svg").read_bytes()
         encoded = b64encode(data).decode("ascii")
         return f'<img class="icon {icon}" alt="" width="64" height="64" src="data:image/svg+xml;base64,{encoded}">'
