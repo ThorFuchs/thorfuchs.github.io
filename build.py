@@ -15,7 +15,7 @@ projects = [
     ("Swift-Liquid", "Engines", "Render Liquid templates from Swift or the command line.",
      "", "Shopify CLI", "liquid"),
     ("Swift-Typst", "Engines", "Compile Typst documents to PDF and preview changes in memory.",
-     "documentation/swifttypst/", "publishing", "T"),
+     "", "publishing PDF SVG HTML editor completion", "typst"),
     ("Swift-MD", "Engines", "Compile Markdown with code highlighting, math and diagrams.",
      "documentation/swiftmd/", "GFM Mermaid KaTeX", "M↓"),
     ("Swift-Content-Collections", "Libraries", "Validate content files and build snapshots for apps, websites and the command line.",
@@ -24,6 +24,10 @@ projects = [
      "", "family streaming validation JSONPath", "json"),
     ("Swift-JSON-Macros", "Libraries", "Generate JSON coding for Swift models and check literals at compile time.",
      "", "family JSONCodable #json JSONPath compiler Codable", "json"),
+    ("Swift-Pivot", "Libraries", "Group, bin and compare rows to get the exact table a chart needs.",
+     "", "pivot table cross table aggregate statistics data preparation", "pivot"),
+    ("Swift-XLSX", "Libraries", "Read .xlsx workbooks with exact numbers, dates and formulas.",
+     "", "Excel Numbers spreadsheet sheets cells", "xlsx"),
     ("Swift-CSV", "Libraries", "Read CSV rows and inspect parsing errors in Swift.",
      "documentation/csv/", "spreadsheet tables RFC 4180", "table"),
     ("Swift-GFM", "Libraries", "Parse GitHub Flavored Markdown into a typed syntax tree.",
@@ -36,8 +40,6 @@ projects = [
      "documentation/yaml/", "configuration JSON", "Y"),
     ("CirclePost", "Libraries", "Send encrypted messages in small groups. Development preview.",
      "", "protocol MLS chat messaging end-to-end encryption Swift Kotlin Rust SDK server Cloudflare", "circlepost"),
-    ("Swift-MCP-SDK", "Integrations", "Build Model Context Protocol clients and servers.",
-     "", "tools resources prompts", "mcp"),
     ("Swift-JSON-Hummingbird", "Integrations", "Validate JSON request bodies in Hummingbird applications.",
      "", "family HTTP server schema Hummingbird 2", "json"),
     ("Swift-JSON-Vapor", "Integrations", "Handle JSON requests and responses in Vapor 4 and Vapor 5.",
@@ -51,11 +53,11 @@ titles = {"Swift-Math-Engine": "Swift MathEngine", "homebrew-tap": "Swift CLI to
 
 def project_icon(icon):
     # Isolate each SVG's styles and keep the directory usable as a single file.
-    if icon in {"circlepost", "collections", "math", "diagram", "liquid", "json", "mcp", "cli"}:
+    if icon in {"circlepost", "collections", "math", "diagram", "liquid", "json", "cli", "typst", "pivot", "xlsx"}:
         data = (ROOT / "marks" / f"{icon}.svg").read_bytes()
         encoded = b64encode(data).decode("ascii")
         return f'<img class="icon {icon}" alt="" width="64" height="64" src="data:image/svg+xml;base64,{encoded}">'
-    color = {"T": "blue", "M↓": "blue", "table": "green", "#": "purple",
+    color = {"M↓": "blue", "table": "green", "#": "purple",
              "‹/›": "teal", "[ ]": "orange", "Y": "purple"}[icon]
     label = ('<svg viewBox="0 0 24 24"><use href="#table"/></svg>'
              if icon == "table" else escape(icon))
