@@ -26,6 +26,10 @@ projects = [
      "", "family JSONCodable #json JSONPath compiler Codable", "json"),
     ("Swift-SQLite", "Libraries", "Store data safely in SQLite, with typed records and search.",
      "", "database storage transactions migrations full-text vector search embeddings changesets", "sqlite"),
+    ("Swift-SQL", "Libraries", "Write SQL queries, changes and tables as Swift values.",
+     "", "database query builder DSL SELECT statements bindings typed rows SQLite", "sql"),
+    ("Swift-KV", "Libraries", "Map exact keys to values and never overwrite one by accident.",
+     "", "key-value map dictionary exact bytes storage import", "kv"),
     ("Swift-Pivot", "Libraries", "Group, bin and compare rows to get the exact table a chart needs.",
      "", "pivot table cross table aggregate statistics data preparation", "pivot"),
     ("Swift-Highlight", "Libraries", "Color source code in 81 languages for websites and SwiftUI.",
@@ -62,7 +66,7 @@ titles = {"Swift-Math-Engine": "Swift MathEngine", "homebrew-tap": "Swift CLI to
 def project_icon(icon):
     # Isolate each SVG's styles and keep the directory usable as a single file.
     if icon in {"circlepost", "collections", "math", "diagram", "liquid", "json", "cli", "typst", "pivot", "xlsx",
-                "highlight", "mcpfs", "mcp-extensions", "sqlite"}:
+                "highlight", "mcpfs", "mcp-extensions", "sqlite", "sql", "kv"}:
         data = (ROOT / "marks" / f"{icon}.svg").read_bytes()
         encoded = b64encode(data).decode("ascii")
         return f'<img class="icon {icon}" alt="" width="64" height="64" src="data:image/svg+xml;base64,{encoded}">'
