@@ -56,6 +56,10 @@ projects = [
      "", "family HTTP server schema Hummingbird 2", "json"),
     ("Swift-JSON-Vapor", "Integrations", "Handle JSON requests and responses in Vapor 4 and Vapor 5.",
      "", "family HTTP server schema validation routes", "json"),
+    ("Swift-Liquid-Hummingbird", "Integrations", "Render Liquid templates as HTML responses in Hummingbird applications.",
+     "", "family HTTP server templates views Shopify Hummingbird 2 beta", "liquid"),
+    ("Swift-Liquid-Vapor", "Integrations", "Render Liquid templates as views in Vapor 5 applications.",
+     "", "family HTTP server templates views Shopify ViewRenderer Leaf beta", "liquid"),
     ("homebrew-tap", "Tools", "Check and change JSON and render Liquid templates from the terminal.",
      "", "command line jnc lqc swift-json liquid brew install macOS Linux", "cli"),
 ]
