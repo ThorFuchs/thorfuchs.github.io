@@ -16,8 +16,8 @@ projects = [
      "", "Shopify CLI", "liquid"),
     ("Swift-Typst", "Engines", "Compile Typst documents to PDF and preview changes in memory.",
      "", "publishing PDF SVG HTML editor completion", "typst"),
-    ("Swift-MD", "Engines", "Compile Markdown with code highlighting, math and diagrams.",
-     "documentation/swiftmd/", "GFM Mermaid KaTeX", "M↓"),
+    ("Swift-Markdown-Engine", "Engines", "Turn Markdown into web pages, PDF, e-books and Word files.",
+     "", "Swift-MD SwiftUI-MD GFM HTML EPUB DOCX ODT Typst LaTeX math Mermaid editor streaming mdc", "markdown"),
     ("Swift-Content-Collections", "Libraries", "Validate content files and build snapshots for apps, websites and the command line.",
      "", "swift-content Markdown Liquid front matter static site Vapor CLI", "collections"),
     ("Swift-JSON", "Libraries", "Parse exact decimals, validate schemas and apply JSON patches.",
@@ -70,11 +70,11 @@ titles = {"Swift-Math-Engine": "Swift MathEngine", "homebrew-tap": "Swift CLI to
 def project_icon(icon):
     # Isolate each SVG's styles and keep the directory usable as a single file.
     if icon in {"circlepost", "collections", "math", "diagram", "liquid", "json", "cli", "typst", "pivot", "xlsx",
-                "highlight", "mcpfs", "mcp-extensions", "sqlite", "sql", "kv"}:
+                "highlight", "mcpfs", "mcp-extensions", "sqlite", "sql", "kv", "markdown"}:
         data = (ROOT / "marks" / f"{icon}.svg").read_bytes()
         encoded = b64encode(data).decode("ascii")
         return f'<img class="icon {icon}" alt="" width="64" height="64" src="data:image/svg+xml;base64,{encoded}">'
-    color = {"M↓": "blue", "table": "green", "#": "purple",
+    color = {"table": "green", "#": "purple",
              "‹/›": "teal", "[ ]": "orange", "Y": "purple"}[icon]
     label = ('<svg viewBox="0 0 24 24"><use href="#table"/></svg>'
              if icon == "table" else escape(icon))
